@@ -360,6 +360,10 @@ a {
   display: block;
 }
 
+.bw img {
+  filter: grayscale(1);
+}
+
 .person .ring {
   margin: 0 auto 0.5rem;
 }
