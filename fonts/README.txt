@@ -1,1 +1,0 @@
-Legg TANPearl.woff2 og AkzidenzGrotesk.woff2 her (lisensierte filer).
