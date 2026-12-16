@@ -1,4 +1,7 @@
-﻿
+@font-face { font-family: 'TAN Pearl'; src: local('TAN Pearl'), local('TAN-Pearl'), url('fonts/TANPearl.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Akzidenz-Grotesk'; src: local('Akzidenz-Grotesk'), local('Akzidenz Grotesk'), url('fonts/AkzidenzGrotesk.woff2') format('woff2'); font-display: swap; }
+
+
 :root {
   color-scheme: light;
   --bg: #f8f5f0;
