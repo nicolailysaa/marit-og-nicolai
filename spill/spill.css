@@ -1,4 +1,4 @@
-/* Felles stil for bryllupsspillene */
+﻿/* Felles stil for bryllupsspillene */
 
 .game-wrapper {
   max-width: 800px;
@@ -141,7 +141,7 @@ canvas {
 
 .upgrade:hover:not(:disabled) {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(61, 94, 58, 0.12);
+  box-shadow: 0 0 0 3px rgba(96, 118, 42, 0.12);
   transform: translateY(-1px);
 }
 
