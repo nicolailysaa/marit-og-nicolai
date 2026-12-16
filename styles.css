@@ -294,6 +294,12 @@ a {
   border-radius: 12px;
 }
 
+.photo-small {
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .photo figcaption,
 .credit {
   margin-top: 0.4rem;
