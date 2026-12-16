@@ -365,7 +365,7 @@ a {
   display: block;
 }
 
-.bw img {
+.bw .ring img {
   filter: grayscale(1);
 }
 
