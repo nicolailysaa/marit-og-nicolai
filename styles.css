@@ -395,6 +395,10 @@ a {
   color: var(--text-light);
 }
 
+.person-bio .person-contact {
+  margin-top: 1.5rem;
+}
+
 .bio-text {
   margin: 1.5rem 0 0;
   text-align: left;
