@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap');
 @font-face { font-family: 'TAN Pearl'; src: local('TAN Pearl'), local('TAN-Pearl'), url('fonts/TANPearl.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Akzidenz-Grotesk'; src: local('Akzidenz-Grotesk'), local('Akzidenz Grotesk'), url('fonts/AkzidenzGrotesk.woff2') format('woff2'); font-display: swap; }
 
@@ -14,8 +15,8 @@
   --border: #d6ccbc;
   --gold: #60762A;
   --blush: #efe8dd;
-  --font-script: 'TAN Pearl', 'TAN-Pearl', 'Georgia', serif;
-  --font-serif: 'Akzidenz-Grotesk', 'Akzidenz Grotesk', 'AkzidenzGrotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-script: 'TAN Pearl', 'TAN-Pearl', 'Cormorant Garamond', 'Georgia', serif;
+  --font-serif: 'Akzidenz-Grotesk', 'Akzidenz Grotesk', 'AkzidenzGrotesk', 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
