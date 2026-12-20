@@ -87,9 +87,14 @@ h1 {
   margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-size: clamp(2.2rem, 6vw, 4rem);
   line-height: 1.15;
   color: var(--text);
+}
+
+.hero .names {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 h1 .amp {
@@ -156,7 +161,7 @@ h1 .amp {
 h2 {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   margin: 0 0 0.8rem;
   color: var(--text);
 }

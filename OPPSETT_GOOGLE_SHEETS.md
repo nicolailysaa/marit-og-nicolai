@@ -6,9 +6,9 @@
 2. Gi det navn, f.eks. "Bryllup RSVP 2027".
 3. I **rad 1** (overskrifter), skriv inn:
 
-   | A | B | C | D | E | F | G |
-   |---|---|---|---|---|---|---|
-   | Tidspunkt | Navn | E-post | Deltakelse | Antall | Matpreferanser | Hilsen |
+   | A | B | C | D | E | F | G | H | I |
+   |---|---|---|---|---|---|---|---|---|
+   | Tidspunkt | Navn | E-post | Telefon | Deltakelse | Allergier | Buss | Fredag | Hilsen |
 
 4. Opprett et nytt ark (fane) kalt **Meldinger** med overskrifter:
 
@@ -34,9 +34,11 @@ function doPost(e) {
       new Date(),
       data.navn || "",
       data.epost || "",
+      data.telefon || "",
       data.deltakelse || "",
-      data.antall || "",
-      data.matpreferanser || "",
+      data.allergier || "",
+      data.buss || "",
+      data.fredag || "",
       data.hilsen || ""
     ]);
   } else if (data.melding !== undefined) {

@@ -32,8 +32,18 @@
     <main class="container">
       <section class="card">
         <h2>RSVP</h2>
-        <p>Vi ber om svar innen <strong>1. mars 2027</strong>.</p>
+        <p>Vi ber om svar innen <strong>1. april 2027</strong>.</p>
+        <p><strong>Merk:</strong> Alle m&aring; sende inn individuell p&aring;melding.</p>
         <form id="rsvp-form" class="form">
+          <label>
+            Kommer du?
+            <select name="deltakelse" required>
+              <option value="">Velg</option>
+              <option value="Kommer">Kommer</option>
+              <option value="Kommer ikke">Kommer ikke</option>
+            </select>
+          </label>
+
           <label>
             Fullt navn
             <input type="text" name="navn" required />
@@ -45,31 +55,40 @@
           </label>
 
           <label>
-            Kommer du?
-            <select name="deltakelse" required>
-              <option value="">Velg</option>
-              <option value="Ja, kommer fredag og lørdag">Ja, kommer fredag og l&oslash;rdag</option>
-              <option value="Ja, kommer kun lørdag">Ja, kommer kun l&oslash;rdag</option>
-              <option value="Nei, kommer dessverre ikke">Nei, kommer dessverre ikke</option>
-            </select>
+            Telefonnummer
+            <input type="tel" name="telefon" required />
           </label>
 
           <label>
-            Antall gjester (inkludert deg selv)
-            <input type="number" name="antall" min="1" max="10" value="1" />
-          </label>
-
-          <label>
-            Matpreferanser / allergier
+            Allergier eller andre hensyn?
             <textarea
-              name="matpreferanser"
+              name="allergier"
               rows="3"
               placeholder="F.eks. vegetar, glutenallergi..."
             ></textarea>
           </label>
 
           <label>
-            Hilsen til brudeparet
+            Vi setter opp en buss fra Solastranden G&aring;rd til Stavanger sentrum
+            kl. 02.00. &Oslash;nsker du plass p&aring; denne bussen?
+            <select name="buss" required>
+              <option value="">Velg</option>
+              <option value="Ja">Ja</option>
+              <option value="Nei">Nei</option>
+            </select>
+          </label>
+
+          <label>
+            &Oslash;nsker du &aring; delta p&aring; sammenkomst fredag?
+            <select name="fredag" required>
+              <option value="">Velg</option>
+              <option value="Ja">Ja</option>
+              <option value="Nei">Nei</option>
+            </select>
+          </label>
+
+          <label>
+            Sp&oslash;rsm&aring;l eller kommentarer til brudeparet
             <textarea name="hilsen" rows="4"></textarea>
           </label>
 
