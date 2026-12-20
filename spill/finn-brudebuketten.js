@@ -28,9 +28,9 @@
   }
 
   function hud() {
-    movesEl.textContent = "Fors\u00f8k: " + moves;
-    timeEl.textContent = "Tid: " + seconds() + " s";
-    bestEl.textContent = "Rekord: " + best;
+    movesEl.textContent = I18N.t("fn.moves", { n: moves });
+    timeEl.textContent = I18N.t("fn.time", { n: seconds() });
+    bestEl.textContent = I18N.t("hud.best", { n: best });
   }
 
   function start() {
@@ -46,7 +46,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "memory-card";
-      b.setAttribute("aria-label", "Skjult kort");
+      b.setAttribute("aria-label", I18N.t("fn.hidden"));
       b.dataset.icon = icon;
       b.addEventListener("click", function () {
         flip(b);
@@ -65,7 +65,7 @@
   function hide(b) {
     b.classList.remove("open");
     b.textContent = "";
-    b.setAttribute("aria-label", "Skjult kort");
+    b.setAttribute("aria-label", I18N.t("fn.hidden"));
   }
 
   function flip(b) {

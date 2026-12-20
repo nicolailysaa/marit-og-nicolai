@@ -157,9 +157,9 @@
 
   function updateHUD() {
     document.getElementById("score-display").textContent =
-      "Poeng: " + totalScore();
+      I18N.t("nc.score", { n: totalScore() });
     document.getElementById("highscore-display").textContent =
-      "Rekord: " + highScore;
+      I18N.t("hud.best", { n: highScore });
   }
 
   function updateInventory() {
@@ -361,9 +361,9 @@
     ctx.fillStyle = "#5a6e5b";
     ctx.textAlign = "center";
     if (reachedChurch) {
-      ctx.fillText("Kirken n\u00E5dd! L\u00F8per videre...", W / 2, barY + barH + 12);
+      ctx.fillText(I18N.t("nc.reached"), W / 2, barY + barH + 12);
     } else {
-      ctx.fillText("Kirken: " + Math.floor(progress * 100) + "%", W / 2, barY + barH + 12);
+      ctx.fillText(I18N.t("nc.church", { n: Math.floor(progress * 100) }), W / 2, barY + barH + 12);
     }
   }
 
@@ -380,10 +380,10 @@
     ctx.fillStyle = "#2c3e2d";
     ctx.font = "bold 22px 'Roboto Serif', Georgia, serif";
     ctx.textAlign = "center";
-    ctx.fillText("Forsovet", W / 2, H / 2 - 20);
+    ctx.fillText(I18N.t("g.nicolai.name"), W / 2, H / 2 - 20);
     ctx.font = "15px 'Roboto Serif', Georgia, serif";
     ctx.fillStyle = "#5a6e5b";
-    ctx.fillText("Trykk for \u00E5 starte", W / 2, H / 2 + 12);
+    ctx.fillText(I18N.t("nc.tapStart"), W / 2, H / 2 + 12);
   }
 
   function drawGameOver() {
@@ -393,21 +393,21 @@
     ctx.fillStyle = "#2c3e2d";
     ctx.font = "bold 22px 'Roboto Serif', Georgia, serif";
     ctx.textAlign = "center";
-    ctx.fillText("Nicolai rakk det ikke!", W / 2, H / 2 - 30);
+    ctx.fillText(I18N.t("nc.missed"), W / 2, H / 2 - 30);
 
     ctx.font = "16px 'Roboto Serif', Georgia, serif";
     ctx.fillStyle = "#5a6e5b";
-    ctx.fillText("Poeng: " + totalScore(), W / 2, H / 2 + 4);
+    ctx.fillText(I18N.t("nc.score", { n: totalScore() }), W / 2, H / 2 + 4);
 
     var parts = collectedParts.size;
     if (parts > 0) {
-      ctx.fillText(parts + " av 4 dressdeler funnet", W / 2, H / 2 + 28);
+      ctx.fillText(I18N.t("nc.partsFound", { n: parts }), W / 2, H / 2 + 28);
     } else {
-      ctx.fillText("Ingen dressdeler funnet!", W / 2, H / 2 + 28);
+      ctx.fillText(I18N.t("nc.noParts"), W / 2, H / 2 + 28);
     }
 
     ctx.font = "14px 'Roboto Serif', Georgia, serif";
-    ctx.fillText("Trykk for \u00E5 pr\u00F8ve igjen", W / 2, H / 2 + 56);
+    ctx.fillText(I18N.t("tapRetry"), W / 2, H / 2 + 56);
   }
 
   function drawWinScreen() {
@@ -419,33 +419,33 @@
     ctx.textAlign = "center";
 
     if (collectedParts.size === 4) {
-      ctx.fillText("Nicolai rakk kirken \u2013 i full dress!", W / 2, H / 2 - 45);
+      ctx.fillText(I18N.t("nc.wonFull"), W / 2, H / 2 - 45);
     } else if (collectedParts.size > 0) {
-      ctx.fillText("Nicolai rakk kirken!", W / 2, H / 2 - 45);
+      ctx.fillText(I18N.t("nc.won"), W / 2, H / 2 - 45);
     } else {
-      ctx.fillText("Nicolai rakk kirken \u2013 i pysjamas!", W / 2, H / 2 - 45);
+      ctx.fillText(I18N.t("nc.wonPj"), W / 2, H / 2 - 45);
     }
 
     ctx.font = "16px 'Roboto Serif', Georgia, serif";
     ctx.fillStyle = "#5a6e5b";
-    ctx.fillText("Poeng: " + totalScore(), W / 2, H / 2 - 12);
+    ctx.fillText(I18N.t("nc.score", { n: totalScore() }), W / 2, H / 2 - 12);
 
     var parts = collectedParts.size;
-    ctx.fillText(parts + " av 4 dressdeler", W / 2, H / 2 + 10);
+    ctx.fillText(I18N.t("nc.parts", { n: parts }), W / 2, H / 2 + 10);
 
     if (parts === 4) {
       ctx.fillStyle = "#3d5e3a";
       ctx.font = "bold 14px 'Roboto Serif', Georgia, serif";
-      ctx.fillText("\u2605 Perfekt! Bonus +100 poeng! \u2605", W / 2, H / 2 + 36);
+      ctx.fillText(I18N.t("nc.perfect"), W / 2, H / 2 + 36);
     }
 
     ctx.font = "15px 'Roboto Serif', Georgia, serif";
     ctx.fillStyle = "#2c3e2d";
-    ctx.fillText("Trykk for \u00E5 l\u00F8pe videre!", W / 2, H / 2 + 64);
+    ctx.fillText(I18N.t("nc.runOn"), W / 2, H / 2 + 64);
 
     ctx.font = "12px 'Roboto Serif', Georgia, serif";
     ctx.fillStyle = "#5a6e5b";
-    ctx.fillText("(R for \u00E5 starte p\u00E5 nytt)", W / 2, H / 2 + 84);
+    ctx.fillText(I18N.t("nc.restartR"), W / 2, H / 2 + 84);
   }
 
   var approachFrames = 0;

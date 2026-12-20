@@ -5,7 +5,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziGfepqa1lQ2xP
 
 async function submitToSheet(form, statusEl, successText) {
   const data = Object.fromEntries(new FormData(form).entries());
-  statusEl.textContent = "Sender...";
+  statusEl.textContent = I18N.t("common.sending");
 
   try {
     const res = await fetch(APPS_SCRIPT_URL, {
@@ -14,10 +14,10 @@ async function submitToSheet(form, statusEl, successText) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    statusEl.textContent = successText;
+    statusEl.textContent = I18N.t(successText);
     form.reset();
   } catch {
-    statusEl.textContent = "Noe gikk galt. Prøv igjen.";
+    statusEl.textContent = I18N.t("common.error");
     statusEl.classList.add("error");
   }
 }
@@ -36,12 +36,12 @@ function setupForm(formId, statusId, successText) {
 setupForm(
   "rsvp-form",
   "rsvp-status",
-  "Takk for svaret! Vi har mottatt din RSVP."
+  "rsvp.thanks"
 );
 
 setupForm(
   "contact-form",
   "contact-status",
-  "Takk! Meldingen din er sendt."
+  "rsvp.msgSent"
 );
 

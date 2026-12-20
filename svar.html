@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Svarskjema &ndash; Marit & Nicolai</title>
+    <title data-i18n="rsvp.title">Svarskjema &ndash; Marit & Nicolai</title>
     <meta
       name="description"
       content="Svar p&aring; bryllupsinvitasjonen til Marit og Nicolai."
+      data-i18n-attr="content:rsvp.desc"
     />
     <link rel="icon" type="image/png" href="./bilder/icon.png" />
     <link rel="apple-touch-icon" href="./bilder/icon.png" />
@@ -14,85 +15,86 @@
   </head>
   <body>
     <nav class="site-nav">
-      <a href="./index.html">Hjem</a>
-      <a href="./informasjon.html">Praktisk informasjon</a>
-      <a href="./svar.html">Svarskjema</a>
-      <a href="./forlovere.html">Toastmastere og forlovere</a>
-      <a href="./spill.html">Spill</a>
+      <a href="./index.html" data-i18n="nav.home">Hjem</a>
+      <a href="./informasjon.html" data-i18n="nav.info">Praktisk informasjon</a>
+      <a href="./svar.html" data-i18n="nav.rsvp">Svarskjema</a>
+      <a href="./forlovere.html" data-i18n="nav.toast">Toastmastere og forlovere</a>
+      <a href="./spill.html" data-i18n="nav.games">Spill</a>
     </nav>
     <header class="hero hero-small hero-banner">
       <p class="eyebrow">
-        <a href="./index.html" class="back-link">&larr; Tilbake til forsiden</a>
+        <a href="./index.html" class="back-link" data-i18n="back.home">&larr; Tilbake til forsiden</a>
       </p>
       <span class="ornament">&mdash; &hearts; &mdash;</span>
-      <h1>Svarskjema</h1>
-      <p class="date">Marit <em>&amp;</em> Nicolai &middot; 5. juni 2027</p>
+      <h1 data-i18n="rsvp.h1">Svarskjema</h1>
+      <p class="date" data-i18n="date.heroLine">Marit <em>&amp;</em> Nicolai &middot; 5. juni 2027</p>
     </header>
 
     <main class="container">
       <section class="card">
         <h2>RSVP</h2>
-        <p>Vi ber om svar innen <strong>1. mars 2027</strong>.</p>
-        <p><strong>Merk:</strong> Alle m&aring; sende inn individuell p&aring;melding.</p>
+        <p data-i18n="rsvp.deadline">Vi ber om svar innen <strong>1. mars 2027</strong>.</p>
+        <p data-i18n="rsvp.note"><strong>Merk:</strong> Alle m&aring; sende inn individuell p&aring;melding.</p>
         <form id="rsvp-form" class="form">
           <label>
-            Kommer du?
+            <span data-i18n="rsvp.attend">Kommer du?</span>
             <select name="deltakelse" required>
-              <option value="">Velg</option>
-              <option value="Kommer">Kommer</option>
-              <option value="Kommer ikke">Kommer ikke</option>
+              <option value="" data-i18n="rsvp.choose">Velg</option>
+              <option value="Kommer" data-i18n="rsvp.yesCome">Kommer</option>
+              <option value="Kommer ikke" data-i18n="rsvp.noCome">Kommer ikke</option>
             </select>
           </label>
 
           <label>
-            Fullt navn
+            <span data-i18n="rsvp.name">Fullt navn</span>
             <input type="text" name="navn" required />
           </label>
 
           <label>
-            E-post
+            <span data-i18n="rsvp.email">E-post</span>
             <input type="email" name="epost" required />
           </label>
 
           <label>
-            Telefonnummer
+            <span data-i18n="rsvp.phone">Telefonnummer</span>
             <input type="tel" name="telefon" required />
           </label>
 
           <label>
-            Allergier eller andre hensyn?
+            <span data-i18n="rsvp.allergies">Allergier eller andre hensyn?</span>
             <textarea
               name="allergier"
               rows="3"
               placeholder="F.eks. vegetar, glutenallergi..."
+              data-i18n-attr="placeholder:rsvp.allergiesPh"
             ></textarea>
           </label>
 
           <label>
-            Vi setter opp en buss fra Solastranden G&aring;rd til Stavanger sentrum
-            kl. 02.00. &Oslash;nsker du plass p&aring; denne bussen?
+            <span data-i18n="rsvp.bus">Vi setter opp en buss fra Solastranden G&aring;rd til Stavanger sentrum
+            kl. 02.00. &Oslash;nsker du plass p&aring; denne bussen?</span>
             <select name="buss" required>
-              <option value="">Velg</option>
-              <option value="Ja">Ja</option>
-              <option value="Nei">Nei</option>
+              <option value="" data-i18n="rsvp.choose">Velg</option>
+              <option value="Ja" data-i18n="rsvp.yes">Ja</option>
+              <option value="Nei" data-i18n="rsvp.no">Nei</option>
             </select>
           </label>
 
           <label>
-            &Oslash;nsker du &aring; delta p&aring; sammenkomst fredag?
+            <span data-i18n="rsvp.friday">&Oslash;nsker du &aring; delta p&aring; sammenkomst fredag?</span>
             <select name="fredag" required>
-              <option value="">Velg</option>
-              <option value="Ja">Ja</option>
-              <option value="Nei">Nei</option>
+              <option value="" data-i18n="rsvp.choose">Velg</option>
+              <option value="Ja" data-i18n="rsvp.yes">Ja</option>
+              <option value="Nei" data-i18n="rsvp.no">Nei</option>
             </select>
           </label>
 
           <label>
-            Sp&oslash;rsm&aring;l eller kommentarer til brudeparet
+            <span data-i18n="rsvp.comments">Sp&oslash;rsm&aring;l eller kommentarer til brudeparet</span>
             <textarea name="hilsen" rows="4"></textarea>
           </label>
 
-          <button type="submit" class="button">Send svar</button>
+          <button type="submit" class="button" data-i18n="rsvp.send">Send svar</button>
           <p id="rsvp-status" class="status" aria-live="polite"></p>
         </form>
       </section>
@@ -100,19 +102,19 @@
       <span class="divider">&bull; &bull; &bull;</span>
 
       <section class="card">
-        <h2>Sp&oslash;rsm&aring;l eller beskjed</h2>
+        <h2 data-i18n="rsvp.msgH">Sp&oslash;rsm&aring;l eller beskjed</h2>
         <form id="contact-form" class="form">
           <label>
-            Navn
+            <span data-i18n="rsvp.cname">Navn</span>
             <input type="text" name="navn" required />
           </label>
 
           <label>
-            Sp&oslash;rsm&aring;l eller beskjed
+            <span data-i18n="rsvp.msgH">Sp&oslash;rsm&aring;l eller beskjed</span>
             <textarea name="melding" rows="4" required></textarea>
           </label>
 
-          <button type="submit" class="button">Send melding</button>
+          <button type="submit" class="button" data-i18n="rsvp.sendMsg">Send melding</button>
           <p id="contact-status" class="status" aria-live="polite"></p>
         </form>
       </section>
@@ -121,9 +123,11 @@
     <footer class="footer">
       <span class="ornament">&mdash; &hearts; &mdash;</span>
       <p>Marit <em>&amp;</em> Nicolai &middot; 2027</p>
-      <p class="footer-credit">Made with love by Sander &amp; Nico</p>
+      <p class="footer-credit" data-i18n="footer.credit">Made with love by Sander &amp; Nico</p>
     </footer>
 
+    <script src="./i18n.js"></script>
+    <script src="./i18n-pages.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fri fart! &ndash; Bryllupsspillet</title>
+    <title data-i18n="g.racer.title">Fri fart! &ndash; Bryllupsspillet</title>
     <link rel="icon" type="image/png" href="../bilder/icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="./spill.css" />
@@ -106,32 +106,32 @@
       }
     </style>
   </head>
-  <body>
+  <body data-i18n-reload>
     <header class="hero hero-small">
       <p class="eyebrow">
-        <a href="../spill.html" class="back-link">&larr; Tilbake til spillene</a>
+        <a href="../spill.html" class="back-link" data-i18n="back.games">&larr; Tilbake til spillene</a>
       </p>
       <span class="ornament">&mdash; &hearts; &mdash;</span>
-      <h1>Fri fart!</h1>
-      <p class="date">Bryllupsspillet</p>
+      <h1 data-i18n="g.racer.name">Fri fart!</h1>
+      <p class="date" data-i18n="game.sub">Bryllupsspillet</p>
     </header>
 
     <main class="container">
       <section class="card">
-        <h2>Bort fra kirka!</h2>
-        <p>
+        <h2 data-i18n="rc.h2">Bort fra kirka!</h2>
+        <p data-i18n="rc.p1">
           Vielsen i Hetlandskirken i Stavanger er over, og Marit og Nicolai
           setter seg i bryllupsbilen &ndash; med &laquo;Just Married&raquo;-skilt
           og blikkbokser p&aring; slep. N&aring; gjelder det &aring; komme seg
           til festen p&aring; Solastranden G&aring;rd s&aring; fort som mulig!
         </p>
-        <p>
+        <p data-i18n="rc.p2">
           <strong>Slik spiller du:</strong> Gi gass, kj&oslash;r forbi s&aring;
           mange biler du kan, og st&aring; i m&aring;l f&oslash;r tiden l&oslash;per
           fra deg. Hurtig kj&oslash;ring og forbikj&oslash;ringer gir poeng
           &ndash; biler du treffer, tar bare farten din.
         </p>
-        <p>
+        <p data-i18n="rc.p3">
           <strong>Pass p&aring; fartskontrollen!</strong> Underveis st&aring;r det
           <em>to</em> fartskontroller. Fartsgrensen der er
           <strong>80 km/h</strong> &ndash; er du over n&aring;r du passerer, er
@@ -150,25 +150,25 @@
 
         <div id="fail-box" class="race-box race-fail" role="alert" hidden>
           <p id="fail-msg"></p>
-          <button type="button" class="button" id="retry-btn">Pr&oslash;v igjen</button>
+          <button type="button" class="button" id="retry-btn" data-i18n="rc.retry">Pr&oslash;v igjen</button>
         </div>
         <div id="win-box" class="race-box race-win" hidden>
           <p id="win-msg"></p>
-          <button type="button" class="button" id="again-btn">Kj&oslash;r igjen</button>
+          <button type="button" class="button" id="again-btn" data-i18n="rc.again">Kj&oslash;r igjen</button>
         </div>
 
         <div class="touch-controls" id="touch">
           <div class="touch-group">
-            <div class="tc-btn" data-ctrl="left" role="button" aria-label="Sving til venstre">&larr;</div>
-            <div class="tc-btn" data-ctrl="right" role="button" aria-label="Sving til h&oslash;yre">&rarr;</div>
+            <div class="tc-btn" data-ctrl="left" role="button" aria-label="Sving til venstre" data-i18n-attr="aria-label:rc.left">&larr;</div>
+            <div class="tc-btn" data-ctrl="right" role="button" aria-label="Sving til h&oslash;yre" data-i18n-attr="aria-label:rc.right">&rarr;</div>
           </div>
           <div class="touch-group">
-            <div class="tc-btn" data-ctrl="brake" role="button" aria-label="Brems">Brems</div>
-            <div class="tc-btn tc-gas" data-ctrl="gas" role="button" aria-label="Gass">Gass</div>
+            <div class="tc-btn" data-ctrl="brake" role="button" aria-label="Brems" data-i18n-attr="aria-label:rc.brake" data-i18n="rc.brake">Brems</div>
+            <div class="tc-btn tc-gas" data-ctrl="gas" role="button" aria-label="Gass" data-i18n-attr="aria-label:rc.gas" data-i18n="rc.gas">Gass</div>
           </div>
         </div>
 
-        <p class="game-hint">
+        <p class="game-hint" data-i18n="rc.hint">
           Styr med <strong>&larr; &rarr;</strong> eller <strong>A/D</strong>
           &middot; gass: <strong>&uarr;</strong>, <strong>W</strong> eller
           <strong>mellomrom</strong> &middot; brems: <strong>&darr;</strong>
@@ -183,6 +183,9 @@
       <p>Marit <em>&amp;</em> Nicolai &middot; 2027</p>
     </footer>
 
+    <script src="../i18n.js"></script>
+    <script src="../i18n-pages.js"></script>
+    <script src="../i18n-games.js"></script>
     <script src="../script.js"></script>
     <script src="./scoreboard.js"></script>
     <script src="./racer.js"></script>

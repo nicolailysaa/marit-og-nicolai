@@ -16,6 +16,8 @@
 - Static site: `index.html`, `spill.html` (game hub), `svar.html`, `styles.css`, `script.js`.
 - Games live in `spill/`: `nicolai.html`/`nicolai.js` (runner), `bukett.html`/`bukett.js` (bouquet-toss incremental game), `racer.html`/`racer.js` ("Fri fart!" driving game), shared `spill.css`. Each game is a vanilla JS IIFE drawing on a canvas; progress/highscores in `localStorage`.
 - Shared scoreboard: `spill/scoreboard.js` + `spill/scoreboard.css` (`Scoreboard.mount(gameKey, el)`, `Scoreboard.renderOverall(el)`), backed by the Google Apps Script endpoint (`APPS_SCRIPT_URL` from `script.js`, loaded first); sheet tab "Poeng". Overall scoring: per game rank gives 25/20/17/15/12/10 then 9..1 points.
+- i18n (no/en/fr): i18n.js (engine + top-right language select, choice in localStorage ryllup_sprak), i18n-pages.js and i18n-games.js (dictionaries). Norwegian is the default text in the HTML; other languages use data-i18n/data-i18n-attr keys, JS uses I18N.t(key, {vars}) (Norwegian JS strings live in the 
+o dictionary). Game pages reload on language change (<body data-i18n-reload>). Form values sent to the sheet stay Norwegian.
 - No build step, no package manager, no server code.
 - Backend: Google Apps Script endpoint called from `script.js` (see `OPPSETT_GOOGLE_SHEETS.md`).
 - Language of site content: Norwegian.

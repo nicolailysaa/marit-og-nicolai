@@ -3,30 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kast buketten! – Bryllupsspillet</title>
+    <title data-i18n="g.bukett.title">Kast buketten! – Bryllupsspillet</title>
     <link rel="icon" type="image/png" href="../bilder/icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="./spill.css" />
     <link rel="stylesheet" href="./scoreboard.css" />
   </head>
-  <body>
+  <body data-i18n-reload>
     <header class="hero hero-small">
       <p class="eyebrow">
-        <a href="../spill.html" class="back-link">&larr; Tilbake til spillene</a>
+        <a href="../spill.html" class="back-link" data-i18n="back.games">&larr; Tilbake til spillene</a>
       </p>
       <span class="ornament">&mdash; &hearts; &mdash;</span>
-      <h1>Kast buketten!</h1>
-      <p class="date">Bryllupsspillet</p>
+      <h1 data-i18n="g.bukett.name">Kast buketten!</h1>
+      <p class="date" data-i18n="game.sub">Bryllupsspillet</p>
     </header>
 
     <main class="container">
       <section class="card">
-        <h2>Hvor langt flyr buketten?</h2>
-        <p>
+        <h2 data-i18n="bk.h2">Hvor langt flyr buketten?</h2>
+        <p data-i18n="bk.p1">
           Tradisjonen tro kaster bruden buketten baklengs &ndash; men Marit
           sikter litt lenger enn de fleste. Kanskje helt til bryllupsreisen?
         </p>
-        <p>
+        <p data-i18n="bk.p2">
           <strong>Slik spiller du:</strong> Stopp kraftm&aring;leren, velg
           vinkel og se buketten fly. Hver meter gir kroner du kan bruke p&aring;
           oppgraderinger. Duer, ballonger og hatter hjelper deg videre &ndash;
@@ -40,18 +40,18 @@
           <span id="best-display">Rekord: 0 m</span>
         </div>
         <canvas id="game" width="760" height="300"></canvas>
-        <p class="game-hint">Trykk <strong>mellomrom</strong> eller <strong>klikk/tap</strong> p&aring; spillet</p>
+        <p class="game-hint" data-i18n="bk.hint">Trykk <strong>mellomrom</strong> eller <strong>klikk/tap</strong> p&aring; spillet</p>
 
         <div id="scoreboard"></div>
 
         <div class="shop">
           <div class="shop-head">
-            <h3>Oppgraderinger</h3>
+            <h3 data-i18n="bk.upg">Oppgraderinger</h3>
             <span class="shop-money" id="shop-money">0 kr</span>
           </div>
           <div class="shop-grid" id="shop-grid"></div>
           <div class="shop-actions">
-            <button type="button" class="button secondary" id="reset-btn">Start p&aring; nytt</button>
+            <button type="button" class="button secondary" id="reset-btn" data-i18n="bk.reset">Start p&aring; nytt</button>
           </div>
         </div>
       </section>
@@ -60,9 +60,12 @@
     <footer class="footer">
       <span class="ornament">&mdash; &hearts; &mdash;</span>
       <p>Marit <em>&amp;</em> Nicolai &middot; 2027</p>
-      <p class="footer-credit">Made with love by Sander &amp; Nico</p>
+      <p class="footer-credit" data-i18n="footer.credit">Made with love by Sander &amp; Nico</p>
     </footer>
 
+    <script src="../i18n.js"></script>
+    <script src="../i18n-pages.js"></script>
+    <script src="../i18n-games.js"></script>
     <script src="../script.js"></script>
     <script src="./scoreboard.js"></script>
     <script src="./bukett.js"></script>

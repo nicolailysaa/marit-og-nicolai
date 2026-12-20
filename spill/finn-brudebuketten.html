@@ -3,26 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Finn brudebuketten – Bryllupsspillet</title>
+    <title data-i18n="g.finn.title">Finn brudebuketten – Bryllupsspillet</title>
     <link rel="icon" type="image/png" href="../bilder/icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="./spill.css" />
     <link rel="stylesheet" href="./scoreboard.css" />
   </head>
-  <body>
+  <body data-i18n-reload>
     <header class="hero hero-small">
       <p class="eyebrow">
-        <a href="../spill.html" class="back-link">&larr; Tilbake til spillene</a>
+        <a href="../spill.html" class="back-link" data-i18n="back.games">&larr; Tilbake til spillene</a>
       </p>
       <span class="ornament">&mdash; &hearts; &mdash;</span>
-      <h1>Finn brudebuketten</h1>
-      <p class="date">Bryllupsspillet</p>
+      <h1 data-i18n="g.finn.name">Finn brudebuketten</h1>
+      <p class="date" data-i18n="game.sub">Bryllupsspillet</p>
     </header>
 
     <main class="container">
       <section class="card">
-        <h2>Finn parene!</h2>
-        <p>
+        <h2 data-i18n="fn.h2">Finn parene!</h2>
+        <p data-i18n="fn.p">
           Snu to og to kort og finn alle bryllupsparene. Jo raskere du er og jo
           f&aelig;rre fors&oslash;k du bruker, desto flere poeng f&aring;r du.
         </p>
@@ -36,7 +36,7 @@
         </div>
         <div id="memory-grid" class="memory-grid"></div>
         <div class="shop-actions">
-          <button type="button" class="button secondary" id="restart-btn">Ny runde</button>
+          <button type="button" class="button secondary" id="restart-btn" data-i18n="fn.restart">Ny runde</button>
         </div>
         <div id="scoreboard"></div>
       </section>
@@ -45,9 +45,12 @@
     <footer class="footer">
       <span class="ornament">&mdash; &hearts; &mdash;</span>
       <p>Marit <em>&amp;</em> Nicolai &middot; 2027</p>
-      <p class="footer-credit">Made with love by Sander &amp; Nico</p>
+      <p class="footer-credit" data-i18n="footer.credit">Made with love by Sander &amp; Nico</p>
     </footer>
 
+    <script src="../i18n.js"></script>
+    <script src="../i18n-pages.js"></script>
+    <script src="../i18n-games.js"></script>
     <script src="../script.js"></script>
     <script src="./scoreboard.js"></script>
     <script src="./finn-brudebuketten.js"></script>

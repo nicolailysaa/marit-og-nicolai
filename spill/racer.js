@@ -322,7 +322,7 @@
   // Spill: input, tegning, tilstand
   // ===================================================================
 
-  var FAIL_TEXT = "Å NEI! Du ble tatt i fartskontroll og Nicolai mistet lappen! Nå kommer de seg ikke til Solastranden!";
+  
   var FONT = "'Roboto Serif', Georgia, serif";
   var SAVE_KEY = "racer_highscore";
   var FOG = "#d8ecf2";
@@ -378,7 +378,7 @@
   var lastResult = null;
   var domCache = {};
 
-  failMsg.textContent = FAIL_TEXT;
+  failMsg.textContent = I18N.t("rc.fail");
 
   function loadBest() {
     try {
@@ -397,7 +397,8 @@
   }
 
   function fmtTime(s) {
-    return s.toFixed(1).replace(".", ",");
+    var t = s.toFixed(1);
+    return I18N.lang === "en" ? t : t.replace(".", ",");
   }
 
   function setText(el, key, text) {
@@ -504,10 +505,10 @@
   function handleEvents(events) {
     events.forEach(function (ev) {
       if (ev.type === "overtake") {
-        pop("Forbi! +" + ev.points, "#ffe9a8");
+        pop(I18N.t("rc.pass", { n: ev.points }), "#ffe9a8");
       } else if (ev.type === "bump") {
         shakeT = 0.35;
-        pop("Au! Du traff en bil", "#ff9a8c");
+        pop(I18N.t("rc.bump"), "#ff9a8c");
       } else if (ev.type === "camera") {
         flash.t = 1.1;
         flash.kind = ev.caught ? "caught" : "safe";
@@ -527,8 +528,8 @@
         }
         lastResult = { time: ev.time, overtakes: run.overtakes, score: ev.score, record: record };
         winMsg.textContent =
-          "Fremme ved Solastranden Gård! Tid: " + fmtTime(ev.time) + " s · Forbikjørt: " + run.overtakes +
-          " · Poeng: " + ev.score + (record ? " · Ny rekord!" : "");
+          I18N.t("rc.win", { t: fmtTime(ev.time), o: run.overtakes, s: ev.score }) +
+          (record ? " · " + I18N.t("rc.record") : "");
         winBox.hidden = false;
         if (board) board.submit(ev.score);
       }
@@ -786,8 +787,8 @@
     circle(x - 70 * u, by + 295 * u, 110 * u, "#f6d02f");
     circle(x - 70 * u, by + 295 * u, 60 * u, "#c0392b");
     if (300 * u > 6) {
-      text("FARTS-", x, by + 700 * u, 300 * u, "#111");
-      text("KONTROLL", x, by + 1030 * u, 300 * u, "#111");
+      text(I18N.t("rc.signA"), x, by + 700 * u, 300 * u, "#111");
+      text(I18N.t("rc.signB"), x, by + 1030 * u, 300 * u, "#111");
     }
   }
 
@@ -811,7 +812,7 @@
     ctx.fillStyle = "#fff";
     ctx.fillRect(x - half - 120 * u, y - h - 700 * u, half * 2 + 240 * u, 40 * u);
     ctx.fillRect(x - half - 120 * u, y - h - 40 * u, half * 2 + 240 * u, 40 * u);
-    if (420 * u > 6) text("FARTSKONTROLL", x, y - h - 350 * u, 420 * u, "#fff");
+    if (420 * u > 6) text(I18N.t("rc.signWide"), x, y - h - 350 * u, 420 * u, "#fff");
     ctx.fillStyle = "#2c2f33";
     ctx.fillRect(x - 450 * u, y - h, 900 * u, 620 * u);
     circle(x, y - h + 320 * u, 200 * u, "#111");
@@ -1146,7 +1147,7 @@
       var a = Math.min(1, flash.t / 1.1);
       ctx.fillStyle = flash.kind === "caught" ? "rgba(255,255,255," + (0.8 * a * a) + ")" : "rgba(255,255,255," + 0.45 * a * a + ")";
       ctx.fillRect(0, 0, W, H);
-      if (flash.kind === "safe") outlined("Fartskontroll passert! " + flash.speed + " km/h", W / 2, H * 0.32, 22 * UI, "#c9f2b8");
+      if (flash.kind === "safe") outlined(I18N.t("rc.passed", { n: flash.speed }), W / 2, H * 0.32, 22 * UI, "#c9f2b8");
     }
     drawProgress();
     drawGauge();
@@ -1157,7 +1158,7 @@
         var over = Math.round(run.speed) > T.LIMIT;
         var blink = Math.floor(clock * 4) % 2 === 0;
         var danger = over && d < 220;
-        var label = danger ? "BREMS! Fartskontroll – maks 80 km/h" : "Fartskontroll foran – maks 80 km/h";
+        var label = I18N.t(danger ? "rc.brakeWarn" : "rc.ahead");
         var by = 50 * UI;
         ctx.fillStyle = danger && blink ? "rgba(200,40,40,0.92)" : "rgba(246,208,47,0.92)";
         rrect(W / 2 - 150 * UI, by - 12 * UI, 300 * UI, 24 * UI, 6 * UI);
@@ -1181,35 +1182,35 @@
     var cy = H * 0.5;
     if (mode === "ready") {
       panel("rgba(22,40,22,0.5)");
-      outlined("Fri fart!", W / 2, cy - 70 * UI, 46 * UI, "#fff");
-      outlined("Fra Hetlandskirken til Solastranden Gård", W / 2, cy - 22 * UI, 16 * UI, "#efe8dd");
-      outlined("Fartskontroll: maks 80 km/h", W / 2, cy + 8 * UI, 16 * UI, "#ffe28a");
-      outlined("Trykk, klikk eller mellomrom for å starte", W / 2, cy + 52 * UI, 15 * UI, "#fff");
+      outlined(I18N.t("g.racer.name"), W / 2, cy - 70 * UI, 46 * UI, "#fff");
+      outlined(I18N.t("rc.route"), W / 2, cy - 22 * UI, 16 * UI, "#efe8dd");
+      outlined(I18N.t("rc.limit"), W / 2, cy + 8 * UI, 16 * UI, "#ffe28a");
+      outlined(I18N.t("rc.start"), W / 2, cy + 52 * UI, 15 * UI, "#fff");
     } else if (mode === "caught") {
       panel("rgba(90,12,12," + clamp(modeT, 0, 0.6) * 0.95 + ")");
       if (modeT < 0.2) return;
       var size = 25 * UI;
-      var lines = wrap(FAIL_TEXT, W * 0.84, size);
+      var lines = wrap(I18N.t("rc.fail"), W * 0.84, size);
       var y0 = cy - ((lines.length - 1) * size * 1.3) / 2 - 22 * UI;
       lines.forEach(function (ln, i) {
         outlined(ln, W / 2, y0 + i * size * 1.3, size, "#fff");
       });
-      outlined("Prøv igjen: trykk på spillet eller mellomrom", W / 2, y0 + lines.length * size * 1.3 + 14 * UI, 15 * UI, "#ffd9d2");
+      outlined(I18N.t("rc.retryHint"), W / 2, y0 + lines.length * size * 1.3 + 14 * UI, 15 * UI, "#ffd9d2");
     } else if (mode === "finished" && modeT > 0.9 && lastResult) {
       panel("rgba(22,50,22,0.55)");
-      outlined("Fremme ved Solastranden Gård!", W / 2, cy - 68 * UI, 26 * UI, "#fff");
-      outlined("Tid: " + fmtTime(lastResult.time) + " s   ·   Forbikjørt: " + lastResult.overtakes, W / 2, cy - 22 * UI, 17 * UI, "#efe8dd");
-      outlined("Poeng: " + lastResult.score, W / 2, cy + 14 * UI, 30 * UI, "#ffe28a");
-      if (lastResult.record) outlined("Ny rekord!", W / 2, cy + 48 * UI, 18 * UI, "#c9f2b8");
-      outlined("Trykk for å kjøre igjen", W / 2, cy + 80 * UI, 15 * UI, "#fff");
+      outlined(I18N.t("rc.arrived"), W / 2, cy - 68 * UI, 26 * UI, "#fff");
+      outlined(I18N.t("rc.timeOv", { t: fmtTime(lastResult.time), o: lastResult.overtakes }), W / 2, cy - 22 * UI, 17 * UI, "#efe8dd");
+      outlined(I18N.t("rc.points", { n: lastResult.score }), W / 2, cy + 14 * UI, 30 * UI, "#ffe28a");
+      if (lastResult.record) outlined(I18N.t("rc.record"), W / 2, cy + 48 * UI, 18 * UI, "#c9f2b8");
+      outlined(I18N.t("rc.againHint"), W / 2, cy + 80 * UI, 15 * UI, "#fff");
     }
   }
 
   function updateDom() {
-    setText(speedEl, "s", "Fart: " + Math.round(run.speed) + " km/h");
-    setText(timeEl, "t", "Tid: " + fmtTime(run.time) + " s");
-    setText(passEl, "p", "Forbikjørt: " + run.overtakes);
-    setText(bestEl, "b", "Rekord: " + best);
+    setText(speedEl, "s", I18N.t("rc.speedHud", { n: Math.round(run.speed) }));
+    setText(timeEl, "t", I18N.t("rc.timeHud", { t: fmtTime(run.time) }));
+    setText(passEl, "p", I18N.t("rc.passHud", { n: run.overtakes }));
+    setText(bestEl, "b", I18N.t("hud.best", { n: best }));
   }
 
   // ---- Løkke ----

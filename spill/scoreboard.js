@@ -3,11 +3,51 @@
   "use strict";
 
   var GAMES = [
-    { key: "nicolai", name: "Forsovet", unit: "poeng" },
-    { key: "bukett", name: "Kast buketten!", unit: "m" },
-    { key: "racer", name: "Fri fart!", unit: "poeng" },
-    { key: "kakestabelen", name: "Kakestabelen", unit: "lag" },
-    { key: "finn-brudebuketten", name: "Finn brudebuketten", unit: "poeng" },
+    {
+      key: "nicolai",
+      get name() {
+        return I18N.t("g.nicolai.name");
+      },
+      get unit() {
+        return I18N.t("unit.points");
+      },
+    },
+    {
+      key: "bukett",
+      get name() {
+        return I18N.t("g.bukett.name");
+      },
+      get unit() {
+        return I18N.t("unit.m");
+      },
+    },
+    {
+      key: "racer",
+      get name() {
+        return I18N.t("g.racer.name");
+      },
+      get unit() {
+        return I18N.t("unit.points");
+      },
+    },
+    {
+      key: "kakestabelen",
+      get name() {
+        return I18N.t("g.kakestabelen.name");
+      },
+      get unit() {
+        return I18N.t("unit.layers");
+      },
+    },
+    {
+      key: "finn-brudebuketten",
+      get name() {
+        return I18N.t("g.finn.name");
+      },
+      get unit() {
+        return I18N.t("unit.points");
+      },
+    },
   ];
   var POINTS = [25, 20, 17, 15, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
   var NAME_KEY = "bryllup_spillernavn";
@@ -109,7 +149,7 @@
   }
 
   function formatScore(score, unit) {
-    return Math.round(score).toLocaleString("nb-NO") + " " + unit;
+    return Math.round(score).toLocaleString(I18N.lang === "no" ? "nb-NO" : I18N.lang === "fr" ? "fr-FR" : "en-GB") + " " + unit;
   }
 
   function message(text) {
@@ -119,19 +159,19 @@
   function renderGameBoard(game, target) {
     var info = gameInfo(game);
     target.textContent = "";
-    target.appendChild(el("h3", "board-title", "Poengtavle \u2013 " + info.name));
+    target.appendChild(el("h3", "board-title", I18N.t("sb.title") + " \u2013 " + info.name));
     if (!configured()) {
-      target.appendChild(message("Poengtavlen er ikke satt opp enn\u00e5."));
+      target.appendChild(message(I18N.t("sb.notConfigured")));
       return Promise.resolve();
     }
-    target.appendChild(message("Laster\u2026"));
+    target.appendChild(message(I18N.t("sb.loading")));
     return fetchScores(false)
       .then(function (data) {
         var rows = rank(bestPerName(data[game])).slice(0, 10);
         target.textContent = "";
-        target.appendChild(el("h3", "board-title", "Poengtavle \u2013 " + info.name));
+        target.appendChild(el("h3", "board-title", I18N.t("sb.title") + " \u2013 " + info.name));
         if (!rows.length) {
-          target.appendChild(message("Ingen har satt rekord enn\u00e5. Bli den f\u00f8rste!"));
+          target.appendChild(message(I18N.t("sb.noRecords")));
           return;
         }
         var table = el("table", "board-table");
@@ -140,48 +180,48 @@
           tr.appendChild(el("td", "board-place", r.place + "."));
           tr.appendChild(el("td", "board-name", r.navn));
           tr.appendChild(el("td", "board-score", formatScore(r.score, info.unit)));
-          tr.appendChild(el("td", "board-pts", r.points + " p"));
+          tr.appendChild(el("td", "board-pts", r.points + " " + I18N.t("sb.pShort")));
           table.appendChild(tr);
         });
         target.appendChild(table);
       })
       .catch(function () {
         target.textContent = "";
-        target.appendChild(el("h3", "board-title", "Poengtavle \u2013 " + info.name));
-        target.appendChild(message("Kunne ikke hente poengtavlen."));
+        target.appendChild(el("h3", "board-title", I18N.t("sb.title") + " \u2013 " + info.name));
+        target.appendChild(message(I18N.t("sb.loadFail")));
       });
   }
 
   function renderOverall(target) {
     target.textContent = "";
-    target.appendChild(el("h2", null, "Sammenlagt"));
+    target.appendChild(el("h2", null, I18N.t("sb.overall")));
     target.appendChild(
       el(
         "p",
         null,
-        "Det beste resultatet i hvert spill gir poeng: 25, 20, 17, 15, 12, 10, og s\u00e5 ett poeng ned til 1. Sammenlagtvinneren f\u00e5r en premie p\u00e5 bryllupsdagen!"
+        I18N.t("sb.overallInfo")
       )
     );
     if (!configured()) {
-      target.appendChild(message("Poengtavlen er ikke satt opp enn\u00e5."));
+      target.appendChild(message(I18N.t("sb.notConfigured")));
       return Promise.resolve();
     }
     return fetchScores(true)
       .then(function (data) {
         var rows = overall(data).slice(0, 20);
         if (!rows.length) {
-          target.appendChild(message("Ingen resultater enn\u00e5."));
+          target.appendChild(message(I18N.t("sb.noResults")));
           return;
         }
         var table = el("table", "board-table board-overall");
         var head = el("tr");
-        ["", "Navn"]
+        ["", I18N.t("sb.name")]
           .concat(
             GAMES.map(function (g) {
               return g.name;
             })
           )
-          .concat(["Totalt"])
+          .concat([I18N.t("sb.total")])
           .forEach(function (h) {
             head.appendChild(el("th", null, h));
           });
@@ -193,13 +233,13 @@
           GAMES.forEach(function (g) {
             tr.appendChild(el("td", "board-pts", String(r.perGame[g.key] || 0)));
           });
-          tr.appendChild(el("td", "board-total", r.total + " p"));
+          tr.appendChild(el("td", "board-total", r.total + " " + I18N.t("sb.pShort")));
           table.appendChild(tr);
         });
         target.appendChild(table);
       })
       .catch(function () {
-        target.appendChild(message("Kunne ikke hente poengtavlen."));
+        target.appendChild(message(I18N.t("sb.loadFail")));
       });
   }
 
@@ -235,12 +275,12 @@
       if (!isFinite(score) || score <= 0 || score <= best()) return;
 
       var box = el("div", "score-prompt");
-      box.appendChild(el("p", "score-prompt-result", "Du fikk " + formatScore(score, info.unit) + "!"));
+      box.appendChild(el("p", "score-prompt-result", I18N.t("sb.youGot", { score: formatScore(score, info.unit) })));
       box.appendChild(
         el(
           "p",
           null,
-          "Skriv inn navnet ditt for \u00e5 havne p\u00e5 highscore-listen! Sammenlagtvinneren f\u00e5r en premie p\u00e5 bryllupsdagen!"
+          I18N.t("sb.enterName")
         )
       );
 
@@ -250,10 +290,10 @@
       input.name = "navn";
       input.maxLength = MAX_NAME;
       input.required = true;
-      input.placeholder = "Navn";
+      input.placeholder = I18N.t("sb.name");
       input.autocomplete = "name";
       input.value = localStorage.getItem(NAME_KEY) || "";
-      var btn = el("button", "button", "Send inn");
+      var btn = el("button", "button", I18N.t("sb.submit"));
       btn.type = "submit";
       form.appendChild(input);
       form.appendChild(btn);
@@ -262,7 +302,7 @@
         el(
           "p",
           "game-hint",
-          "Bruk samme navn i alle spillene for \u00e5 v\u00e6re med i kampen om sammenlagtseieren."
+          I18N.t("sb.sameName")
         )
       );
       var status = el("p", "status");
@@ -272,7 +312,7 @@
 
       if (!configured()) {
         btn.disabled = true;
-        status.textContent = "Poengtavlen er ikke satt opp enn\u00e5, s\u00e5 resultatet kan ikke sendes inn.";
+        status.textContent = I18N.t("sb.cannotSubmit");
         return;
       }
 
@@ -282,12 +322,12 @@
         if (!navn) return;
         btn.disabled = true;
         status.classList.remove("error");
-        status.textContent = "Sender\u2026";
+        status.textContent = I18N.t("sb.sending");
         submitScore(game, navn, score)
           .then(function () {
             localStorage.setItem(NAME_KEY, navn);
             localStorage.setItem(BEST_KEY + game, String(score));
-            status.textContent = "Registrert! Takk, " + navn + ".";
+            status.textContent = I18N.t("sb.registered", { name: navn });
             form.hidden = true;
             setTimeout(function () {
               fetchScores(true).then(function () {
@@ -298,7 +338,7 @@
           .catch(function () {
             btn.disabled = false;
             status.classList.add("error");
-            status.textContent = "Noe gikk galt. Pr\u00f8v igjen.";
+            status.textContent = I18N.t("common.error");
           });
       });
     }

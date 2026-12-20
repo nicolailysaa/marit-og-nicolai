@@ -3,26 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kakestabelen – Bryllupsspillet</title>
+    <title data-i18n="g.kakestabelen.title">Kakestabelen – Bryllupsspillet</title>
     <link rel="icon" type="image/png" href="../bilder/icon.png" />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="./spill.css" />
     <link rel="stylesheet" href="./scoreboard.css" />
   </head>
-  <body>
+  <body data-i18n-reload>
     <header class="hero hero-small">
       <p class="eyebrow">
-        <a href="../spill.html" class="back-link">&larr; Tilbake til spillene</a>
+        <a href="../spill.html" class="back-link" data-i18n="back.games">&larr; Tilbake til spillene</a>
       </p>
       <span class="ornament">&mdash; &hearts; &mdash;</span>
-      <h1>Kakestabelen</h1>
-      <p class="date">Bryllupsspillet</p>
+      <h1 data-i18n="g.kakestabelen.name">Kakestabelen</h1>
+      <p class="date" data-i18n="game.sub">Bryllupsspillet</p>
     </header>
 
     <main class="container">
       <section class="card">
-        <h2>Bygg bryllupskaka!</h2>
-        <p>
+        <h2 data-i18n="ck.h2">Bygg bryllupskaka!</h2>
+        <p data-i18n="ck.p">
           Kakelagene svinger fram og tilbake. Trykk for &aring; slippe dem,
           og stable h&oslash;yest mulig. Det som henger utenfor laget under
           blir kuttet bort &ndash; s&aring; sikt n&oslash;ye!
@@ -35,7 +35,7 @@
           <span id="best-display">Rekord: 0</span>
         </div>
         <canvas id="game" width="400" height="540"></canvas>
-        <p class="game-hint">Trykk <strong>mellomrom</strong> eller <strong>klikk/tap</strong> for &aring; slippe kakelaget</p>
+        <p class="game-hint" data-i18n="ck.hint">Trykk <strong>mellomrom</strong> eller <strong>klikk/tap</strong> for &aring; slippe kakelaget</p>
         <div id="scoreboard"></div>
       </section>
     </main>
@@ -43,9 +43,12 @@
     <footer class="footer">
       <span class="ornament">&mdash; &hearts; &mdash;</span>
       <p>Marit <em>&amp;</em> Nicolai &middot; 2027</p>
-      <p class="footer-credit">Made with love by Sander &amp; Nico</p>
+      <p class="footer-credit" data-i18n="footer.credit">Made with love by Sander &amp; Nico</p>
     </footer>
 
+    <script src="../i18n.js"></script>
+    <script src="../i18n-pages.js"></script>
+    <script src="../i18n-games.js"></script>
     <script src="../script.js"></script>
     <script src="./scoreboard.js"></script>
     <script src="./kakestabelen.js"></script>

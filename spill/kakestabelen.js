@@ -34,8 +34,8 @@
 
   function update_hud() {
     var n = layers.length - 1;
-    scoreEl.textContent = "Lag: " + n;
-    bestEl.textContent = "Rekord: " + best;
+    scoreEl.textContent = I18N.t("ck.layers", { n: n });
+    bestEl.textContent = I18N.t("hud.best", { n: best });
   }
 
   function spawn() {
@@ -164,9 +164,9 @@
       ctx.fillRect(40, 20, W - 80, 80);
       ctx.fillStyle = "#333";
       ctx.font = "bold 22px sans-serif";
-      ctx.fillText("Kaken falt! " + (layers.length - 1) + " lag", W / 2, 55);
+      ctx.fillText(I18N.t("ck.fell", { n: layers.length - 1 }), W / 2, 55);
       ctx.font = "14px sans-serif";
-      ctx.fillText("Trykk for \u00e5 pr\u00f8ve igjen", W / 2, 80);
+      ctx.fillText(I18N.t("tapRetry"), W / 2, 80);
     }
   }
 

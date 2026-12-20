@@ -175,6 +175,16 @@
   // Spill: tilstand, input, tegning
   // ===================================================================
 
+  // Oversett navn/beskrivelser (kjernen over kjøres også i Node uten I18N)
+  HONEYMOON = I18N.t("bk.honeymoon");
+  MILESTONES.forEach(function (ms) {
+    ms.name = ms.m === T.GOAL ? HONEYMOON : I18N.t("bk.ms." + ms.m);
+  });
+  UPGRADES.forEach(function (u) {
+    u.name = I18N.t("bk.u." + u.key + ".name");
+    u.desc = I18N.t("bk.u." + u.key + ".desc");
+  });
+
   var canvas = document.getElementById("game");
   // smalere intern oppløsning på mobil, så teksten forblir lesbar
   var narrow = canvas.clientWidth < 600;
@@ -192,18 +202,9 @@
   var FONT = "'Roboto Serif', Georgia, serif";
   var SAVE_KEY = "bukett_save";
 
-  var GUEST_NAMES = [
-    "Tante Gro",
-    "Kusine Ida",
-    "Bestevenninna",
-    "Onkel Per",
-    "Brudepiken",
-    "Naboen",
-    "Forloveren",
-    "Sjefen",
-    "Lille Emma",
-    "Bestemor",
-  ];
+  var GUEST_NAMES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) {
+    return I18N.t("bk.guest" + i);
+  });
   var GUEST_COLORS = ["#c97b84", "#7b9bc9", "#d9a55b", "#8fae7e", "#a184b8", "#d98c6a"];
 
   var ZONES = [
@@ -336,7 +337,7 @@
     } else if (state === "flying") {
       if (useCork(b, s)) {
         burst(b.x, b.y, ["#f5e6b3", "#e8c96a", "#fff"], 18, -1);
-        floatText("🍾 Pang!", b.x, b.y);
+        floatText(I18N.t("bk.pop"), b.x, b.y);
       }
     } else if ((state === "landed" && stateT > 0.5) || (state === "won" && stateT > 1)) {
       b = null;
@@ -414,8 +415,8 @@
   }
 
   function updateHUD() {
-    document.getElementById("kr-display").textContent = "Kroner: " + save.kr + " kr";
-    document.getElementById("best-display").textContent = "Rekord: " + save.best + " m";
+    document.getElementById("kr-display").textContent = I18N.t("bk.krHud", { n: save.kr });
+    document.getElementById("best-display").textContent = I18N.t("bk.bestHud", { n: save.best });
   }
 
   // ---- Hindringer og bonuser ----
@@ -461,7 +462,7 @@
         o.done = true;
         bq.vy = Math.max(-bq.vy, 14) + 4;
         bq.vx *= 1.05;
-        floatText("🎩 Sprett!", bq.x, 2);
+        floatText(I18N.t("bk.hat"), bq.x, 2);
         return true;
       }
     }
@@ -489,7 +490,7 @@
             return o.name;
           }
           b.vy = Math.abs(b.vy) * 0.5 + 6;
-          floatText("Nesten! " + o.name + " bommet", o.x, reach + 1);
+          floatText(I18N.t("bk.missed", { name: o.name }), o.x, reach + 1);
         }
       } else if (o.type === "dove" || o.type === "balloon") {
         var r = (16 * k) / cam.ppm;
@@ -498,10 +499,10 @@
           if (o.type === "dove") {
             b.vx += 20;
             b.vy += 4;
-            floatText("🕊️ Duen tok den med!", o.x, o.y);
+            floatText(I18N.t("bk.dove"), o.x, o.y);
           } else {
             b.vy = Math.max(b.vy, 0) + 22;
-            floatText("🎈 Opp, opp!", o.x, o.y);
+            floatText(I18N.t("bk.balloon"), o.x, o.y);
             burst(o.x, o.y, ["#e8a0a8", "#fff"], 10, 1);
           }
         }
@@ -533,7 +534,7 @@
         step(b, s, T.DT, hatAt);
         if (b.event === "confetti") {
           burst(b.x, 0.5, ["#c97b84", "#7b9bc9", "#d9a55b", "#8fae7e", "#fff"], 24, 1);
-          floatText("🎊 Konfetti!", b.x, 2);
+          floatText(I18N.t("bk.confetti"), b.x, 2);
           b.event = null;
         }
         var caught = checkObjects();
@@ -1081,7 +1082,7 @@
     ctx.font = "500 11px " + FONT;
     ctx.fillStyle = "#5a6e5b";
     ctx.textAlign = "center";
-    ctx.fillText("Kraft", mx + 7, top - 10);
+    ctx.fillText(I18N.t("bk.power"), mx + 7, top - 10);
 
     if (state === "angle") {
       var ox = sx(0.4);
@@ -1145,7 +1146,7 @@
         break;
       }
     }
-    var label = next ? "Neste: " + next.icon + " " + next.name + " (" + next.m + " m)" : HONEYMOON + " nådd! Sett ny rekord";
+    var label = next ? I18N.t("bk.next", { icon: next.icon, name: next.name, m: next.m }) : I18N.t("bk.goalReached", { name: HONEYMOON });
     ctx.fillText(label, W / 2, barY + barH + 13);
   }
 
@@ -1159,7 +1160,7 @@
     if (b.y > 12) {
       ctx.font = "11px " + FONT;
       ctx.fillStyle = "#5a6e5b";
-      ctx.fillText("↑ " + Math.floor(b.y) + " m høyde", 16, 48);
+      ctx.fillText(I18N.t("bk.height", { n: Math.floor(b.y) }), 16, 48);
     }
     ctx.textAlign = "right";
     ctx.font = "14px serif";
@@ -1170,7 +1171,7 @@
     if (b.corks > 0 && state === "flying") {
       ctx.font = "10px " + FONT;
       ctx.fillStyle = "#5a6e5b";
-      ctx.fillText("Trykk for champagnekork!", W - 14, 46);
+      ctx.fillText(I18N.t("bk.corkHint"), W - 14, 46);
     }
   }
 
@@ -1195,17 +1196,17 @@
     if (state === "ready") {
       if (save.throws === 0) {
         panel([
-          { text: "Kast buketten!", font: "bold 24px " + FONT, color: "#2c3e2d", gap: 32 },
-          { text: "Stopp kraftmåleren, så vinkelen.", font: "14px " + FONT, gap: 20 },
-          { text: "Tjen kroner og kjøp oppgraderinger.", font: "14px " + FONT, gap: 20 },
-          { text: "Pass deg for gjester som vil fange den!", font: "14px " + FONT, gap: 34 },
-          { text: "Trykk for å starte", font: "600 15px " + FONT, color: "#3d5e3a", gap: 0 },
+          { text: I18N.t("g.bukett.name"), font: "bold 24px " + FONT, color: "#2c3e2d", gap: 32 },
+          { text: I18N.t("bk.ov1"), font: "14px " + FONT, gap: 20 },
+          { text: I18N.t("bk.ov2"), font: "14px " + FONT, gap: 20 },
+          { text: I18N.t("bk.ov3"), font: "14px " + FONT, gap: 34 },
+          { text: I18N.t("bk.tapStart"), font: "600 15px " + FONT, color: "#3d5e3a", gap: 0 },
         ]);
       } else {
         ctx.textAlign = "center";
         ctx.font = "600 15px " + FONT;
         ctx.fillStyle = "#3d5e3a";
-        ctx.fillText("Trykk for å kaste", W / 2, 62);
+        ctx.fillText(I18N.t("bk.tapThrow"), W / 2, 62);
       }
       return;
     }
@@ -1213,36 +1214,36 @@
       ctx.textAlign = "center";
       ctx.font = "13px " + FONT;
       ctx.fillStyle = "#5a6e5b";
-      ctx.fillText(state === "power" ? "Trykk for å velge kraft" : "Trykk for å velge vinkel", W / 2, 62);
+      ctx.fillText(state === "power" ? I18N.t("bk.pickPower") : I18N.t("bk.pickAngle"), W / 2, 62);
       return;
     }
     if (state === "landed" && result) {
       var lines = [
-        { text: result.dist + " meter!", font: "bold 26px " + FONT, color: "#2c3e2d", gap: 30 },
+        { text: I18N.t("bk.meters", { n: result.dist }), font: "bold 26px " + FONT, color: "#2c3e2d", gap: 30 },
       ];
-      if (result.caughtBy) lines.push({ text: result.caughtBy + " fanget buketten! 💐", font: "15px " + FONT, gap: 24 });
-      if (result.record) lines.push({ text: "★ Ny rekord! ★", font: "bold 14px " + FONT, color: "#3d5e3a", gap: 22 });
+      if (result.caughtBy) lines.push({ text: I18N.t("bk.caught", { name: result.caughtBy }), font: "15px " + FONT, gap: 24 });
+      if (result.record) lines.push({ text: I18N.t("bk.newRecord"), font: "bold 14px " + FONT, color: "#3d5e3a", gap: 22 });
       lines.push({ text: "+" + result.base + " kr", font: "600 16px " + FONT, color: "#3d5e3a", gap: 22 });
       result.reached.forEach(function (ms) {
         lines.push({
-          text: ms.icon + " " + ms.name + " nådd: +" + Math.round(ms.m * T.MILESTONE_BONUS) + " kr",
+          text: I18N.t("bk.reached", { icon: ms.icon, name: ms.name, kr: Math.round(ms.m * T.MILESTONE_BONUS) }),
           font: "13px " + FONT,
           gap: 19,
         });
       });
-      lines.push({ text: "Trykk for å kaste igjen", font: "13px " + FONT, gap: 0 });
+      lines.push({ text: I18N.t("bk.tapAgain"), font: "13px " + FONT, gap: 0 });
       lines[lines.length - 2].gap += 10;
       panel(lines);
       return;
     }
     if (state === "won" && result) {
       panel([
-        { text: "🌴 Buketten nådde frem! 🌴", font: "bold 22px " + FONT, color: "#2c3e2d", gap: 26 },
-        { text: "Helt til " + HONEYMOON.toLowerCase() + "!", font: "600 15px " + FONT, color: "#3d5e3a", gap: 26 },
-        { text: result.dist + " meter på kast nr. " + save.throws, font: "16px " + FONT, gap: 22 },
+        { text: I18N.t("bk.won1"), font: "bold 22px " + FONT, color: "#2c3e2d", gap: 26 },
+        { text: I18N.t("bk.won2", { name: HONEYMOON.toLowerCase() }), font: "600 15px " + FONT, color: "#3d5e3a", gap: 26 },
+        { text: I18N.t("bk.won3", { n: result.dist, t: save.throws }), font: "16px " + FONT, gap: 22 },
         { text: "+" + result.earned + " kr", font: "600 16px " + FONT, color: "#3d5e3a", gap: 30 },
-        { text: "Gratulerer! Kast videre for ny rekord.", font: "14px " + FONT, gap: 22 },
-        { text: "Trykk for å fortsette", font: "600 14px " + FONT, color: "#3d5e3a", gap: 0 },
+        { text: I18N.t("bk.won4"), font: "14px " + FONT, gap: 22 },
+        { text: I18N.t("bk.tapContinue"), font: "600 14px " + FONT, color: "#3d5e3a", gap: 0 },
       ]);
     }
   }
@@ -1292,7 +1293,7 @@
         '<span class="upgrade-name">' + u.name + "</span>" +
         '<span class="upgrade-desc">' + u.desc + "</span>" +
         '<span class="upgrade-meta"><span class="upgrade-dots">' + dots + "</span>" +
-        '<span class="upgrade-price">' + (maxed ? "Maks" : cost + " kr") + "</span></span>";
+        '<span class="upgrade-price">' + (maxed ? I18N.t("bk.max") : cost + " kr") + "</span></span>";
       btn.addEventListener("click", function () {
         buy(u);
       });
@@ -1315,16 +1316,16 @@
   resetBtn.addEventListener("click", function () {
     if (!resetBtn.classList.contains("danger")) {
       resetBtn.classList.add("danger");
-      resetBtn.textContent = "Sikker? Trykk igjen";
+      resetBtn.textContent = I18N.t("bk.sure");
       resetTimer = setTimeout(function () {
         resetBtn.classList.remove("danger");
-        resetBtn.textContent = "Start på nytt";
+        resetBtn.textContent = I18N.t("bk.reset");
       }, 3000);
       return;
     }
     clearTimeout(resetTimer);
     resetBtn.classList.remove("danger");
-    resetBtn.textContent = "Start på nytt";
+    resetBtn.textContent = I18N.t("bk.reset");
     try {
       localStorage.removeItem(SAVE_KEY);
     } catch (e) {

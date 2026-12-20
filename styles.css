@@ -473,6 +473,37 @@ a {
   color: var(--accent);
 }
 
+/* ---- SPRÅKVELGER ---- */
+
+.lang-switch {
+  position: fixed;
+  top: 0.55rem;
+  right: 0.75rem;
+  z-index: 20;
+}
+
+.lang-switch select {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.5rem;
+  color: var(--text);
+  background: var(--bg, #fff);
+  border: 1px solid var(--border, #d8d0c4);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lang-switch select:hover,
+.lang-switch select:focus-visible {
+  border-color: var(--accent);
+}
+
+.site-nav {
+  padding-right: 6.5rem;
+  padding-left: 1rem;
+}
 /* ---- FOOTER ---- */
 
 .footer {
