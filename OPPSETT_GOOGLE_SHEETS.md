@@ -6,9 +6,9 @@
 2. Gi det navn, f.eks. "Bryllup RSVP 2027".
 3. I **rad 1** (overskrifter), skriv inn:
 
-   | A | B | C | D | E | F | G |
-   |---|---|---|---|---|---|---|
-   | Tidspunkt | Navn | E-post | Deltakelse | Antall | Matpreferanser | Hilsen |
+   | A | B | C | D | E | F | G | H | I |
+   |---|---|---|---|---|---|---|---|---|
+   | Tidspunkt | Navn | E-post | Telefon | Deltakelse | Allergier | Buss | Fredag | Hilsen |
 
 4. Opprett et nytt ark (fane) kalt **Meldinger** med overskrifter:
 
@@ -34,9 +34,11 @@ function doPost(e) {
       new Date(),
       data.navn || "",
       data.epost || "",
+      data.telefon || "",
       data.deltakelse || "",
-      data.antall || "",
-      data.matpreferanser || "",
+      data.allergier || "",
+      data.buss || "",
+      data.fredag || "",
       data.hilsen || ""
     ]);
   } else if (data.melding !== undefined) {
@@ -57,7 +59,7 @@ function doPost(e) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-var SPILL = ["nicolai", "bukett", "racer"];
+var SPILL = ["nicolai", "bukett", "racer", "kakestabelen", "finn-brudebuketten"];
 
 function saveScore(sheet, data) {
   var spill = String(data.spill);
@@ -76,7 +78,7 @@ function saveScore(sheet, data) {
 
 // Returnerer beste score per navn for hvert spill: { nicolai: [{navn, score}], ... }
 function doGet(e) {
-  var result = { nicolai: [], bukett: [], racer: [] };
+  var result = { nicolai: [], bukett: [], racer: [], kakestabelen: [], "finn-brudebuketten": [] };
   var poeng = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Poeng");
   if (poeng && poeng.getLastRow() > 1) {
     var rows = poeng.getRange(2, 2, poeng.getLastRow() - 1, 3).getValues();
