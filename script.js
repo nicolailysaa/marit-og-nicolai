@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------
 // KONFIGURASJON: Lim inn URL-en fra Google Apps Script her
 // ---------------------------------------------------------------
-const APPS_SCRIPT_URL = "LIMEINN_DIN_APPS_SCRIPT_URL_HER";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbziGfepqa1lQ2xPBtFeme7BLSSXYnUnoK1ng6GbtaburA4ebyxiLtTfgD2kCBx2dPNAQA/exec";
 
 async function submitToSheet(form, statusEl, successText) {
   const data = Object.fromEntries(new FormData(form).entries());
