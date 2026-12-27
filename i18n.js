@@ -18,8 +18,6 @@
       saved = localStorage.getItem(STORAGE_KEY);
     } catch (e) {}
     if (LANGS.indexOf(saved) !== -1) return saved;
-    var nav = String(navigator.language || "").slice(0, 2).toLowerCase();
-    if (nav === "fr" || nav === "en") return nav;
     return "no";
   }
 
